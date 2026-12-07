@@ -1,5 +1,13 @@
 # STATUS
 
+## Older listeners: choose-your-own adult pack (7 Dec 2026)
+Branch `claude/older-listeners-cyo-adult-pack`, draft theme `VBShopifyTheme/claude/older-listeners-cyo-adult-pack`
+(#203191419264), not PR'd yet. New `product.cyo-starterpack-adult.json` (Bundle Builder block scoped to the
+`audiobooks-for-older-listeners` collection, so it only offers adult classics); dropped a dead disabled section from
+`collection.audiobooks-older-listener.json` and added a "Build your own pack" grid tile linking to it. The product
+`choose-your-own-adult-pack` itself still needs creating and setting up in the Bundle Builder app before this works
+end to end — see `briefs/older-listeners-cyo-adult-pack.md`.
+
 ## Pricing rule (owner, 20 Oct 2026)
 The theme never calculates a price. Every price shown is the variant's real price and compare-at price from Shopify,
 so product pages, cards, cart and checkout always agree. Offers are set on the product itself (price £5.99, compare-at
