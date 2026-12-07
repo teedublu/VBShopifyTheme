@@ -9,69 +9,25 @@
  */
 {
   "sections": {
-    "banner": {
-      "type": "collection-banner",
+    "pack_intro": {
+      "type": "collection-pack-intro",
       "settings": {
-        "full_width": true,
-        "allow_transparent_header": true,
-        "enable_parallax": false,
-        "link_objects": true,
-        "show_collection_title": true,
-        "show_collection_description": false,
-        "show_collection_image": true,
-        "collection_title_size": "h0",
-        "image_size": "sm",
+        "background": "#4cb6ac",
+        "eyebrow": "Adult classics",
+        "heading": "A curated collection for adults. Choose your own pack.",
+        "text": "After plenty of feedback, we created a small and curated collection of classics to widen our offering to adult listeners. Pick any three and your player colour, all in one box.",
+        "desktop_suffix": "British designed.",
         "image": "shopify://shop_images/older-listeners-main-header.png",
-        "mobile_image": "shopify://shop_images/older-listeners-header-image-mobile.png",
-        "mobile_text_position": "place-self-end-center text-center",
-        "desktop_text_position": "sm:place-self-start-center sm:text-center",
-        "featured_product": "",
-        "featured_product_heading": "Featured product",
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 0
-      }
-    },
-    "rich_text_hcFwNQ": {
-      "type": "rich-text",
-      "blocks": {
-        "subheading_aQkmmT": {
-          "type": "subheading",
-          "settings": {
-            "text": "Adult classics"
-          }
-        },
-        "heading_jtjqiq": {
-          "type": "heading",
-          "settings": {
-            "text": "A curated collection for adults",
-            "heading_tag": "h1",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "richtext_PgMU8h": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>After plenty of feedback, we created a small and curated collection of classics to widen our offering to adult listeners.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_aQkmmT",
-        "heading_jtjqiq",
-        "richtext_PgMU8h"
-      ],
-      "name": "Rich text",
-      "settings": {
-        "full_width": true,
-        "use_mo": true,
-        "content_width": "small",
-        "text_position": "center",
-        "anchor_id": "",
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
+        "intro_title": "Just the player",
+        "intro_contents": "No subscription, no downloads",
+        "starter_title": "Build your own pack",
+        "starter_contents": "Player + 3 classics, your choice",
+        "intro_product": "audiobook-player-elderly",
+        "starter_product": "choose-your-own-adult-pack",
+        "note": "Includes a bumper and charging cable.",
+        "intro_tag": "Player",
+        "gift_tag": "labelBook",
+        "player_handle": "audiobook-player-elderly"
       }
     },
     "main": {
@@ -412,8 +368,7 @@
     }
   },
   "order": [
-    "banner",
-    "rich_text_hcFwNQ",
+    "pack_intro",
     "main",
     "rich_text_LJNbWU",
     "featured_product_wrTPmW",
