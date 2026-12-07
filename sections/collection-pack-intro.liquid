@@ -21,6 +21,7 @@ If a figure cannot be read (no matching product), that price is simply left out.
   assign intro_min = 0
   assign intro_max = 0
   assign starter_min = 0
+  assign starter_max = 0
   assign intro_pick = all_products[section.settings.intro_product]
   assign starter_pick = all_products[section.settings.starter_product]
   assign intro_first = nil
@@ -41,13 +42,26 @@ If a figure cannot be read (no matching product), that price is simply left out.
       endif
     elsif pack_tags contains gift_tag_key
       continue
-    elsif starter_min == 0 or pack.price_min < starter_min
-      if starter_first == nil
-        assign starter_first = pack
+    else
+      if starter_min == 0 or pack.price_min < starter_min
+        if starter_first == nil
+          assign starter_first = pack
+        endif
+        assign starter_min = pack.price_min
       endif
-      assign starter_min = pack.price_min
+      if pack.price_max > starter_max
+        assign starter_max = pack.price_max
+      endif
     endif
   endfor
+
+  # Fallback: the starter tile's example product may not be assigned to this collection
+  # (e.g. a Bundle Builder pack product kept out of the grid), so the scan above never finds
+  # its price. Use the product's own live price instead rather than show no price at all.
+  if starter_min == 0 and starter_pick != blank
+    assign starter_min = starter_pick.price_min
+    assign starter_max = starter_pick.price_max
+  endif
 
   assign player = all_products[section.settings.player_handle]
 
@@ -85,7 +99,7 @@ If a figure cannot be read (no matching product), that price is simply left out.
   endif
 -%}
 
-<section class="pack-intro" style="--pack-intro-bg: {{ section.settings.background }};" {{ section.shopify_attributes }}>
+<section class="pack-intro" style="--pack-intro-bg: {{ section.settings.background }};{% if section.settings.text_color != blank %} --pack-intro-text: {{ section.settings.text_color }}; --eyebrow-color: {{ section.settings.text_color }};{% endif %}" {{ section.shopify_attributes }}>
   <div class="container pack-intro__inner">
     <div class="pack-intro__text">
       {%- if section.settings.eyebrow != blank -%}<p class="pack-intro__eyebrow subheading">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
@@ -102,7 +116,8 @@ If a figure cannot be read (no matching product), that price is simply left out.
     {%- endif -%}
 
     <div class="pack-intro__explainer">
-      <div class="pack-intro__tiles">
+      <div class="pack-intro__tiles{% unless section.settings.show_player %} pack-intro__tiles--single{% endunless %}">
+        {%- if section.settings.show_player -%}
         <a href="#product-grid" class="pack-intro__tile" data-pack-scroll="intro" aria-label="{{ 'collection.pack_intro.scroll_to' | t: title: section.settings.intro_title | escape }}">
           {%- if intro_display_media -%}
             <div class="pack-intro__tile-media">{{- intro_display_media | image_url: width: 240 | image_tag: loading: 'eager', sizes: '88px', widths: '88,176,240', alt: '' -}}</div>
@@ -117,6 +132,7 @@ If a figure cannot be read (no matching product), that price is simply left out.
           {%- endif -%}
           </div>
         </a>
+        {%- endif -%}
         <a href="#product-grid" class="pack-intro__tile" data-pack-scroll="starter" aria-label="{{ 'collection.pack_intro.scroll_to' | t: title: section.settings.starter_title | escape }}">
           {%- if starter_display_media -%}
             <div class="pack-intro__tile-media">{{- starter_display_media | image_url: width: 240 | image_tag: loading: 'eager', sizes: '88px', widths: '88,176,240', alt: '' -}}</div>
@@ -132,7 +148,7 @@ If a figure cannot be read (no matching product), that price is simply left out.
       </div>
 
       <p class="pack-intro__note">{{- section.settings.note | escape -}}</p>
-      {%- if player != blank and player.price_min > 0 -%}
+      {%- if section.settings.show_player and player != blank and player.price_min > 0 -%}
         <p class="pack-intro__note"><a href="{{ player.url }}" class="pack-intro__player-link">{{ 'collection.pack_intro.player_link' | t: price: player_price }}</a></p>
       {%- endif -%}
     </div>
@@ -146,6 +162,7 @@ If a figure cannot be read (no matching product), that price is simply left out.
   "class": "shopify-section--pack-intro",
   "settings": [
     { "type": "color", "id": "background", "label": "Band background", "default": "#fff7f0" },
+    { "type": "color", "id": "text_color", "label": "Heading/intro text colour", "info": "Leave blank to use the theme's default heading/text colours. Set this only when the band background above is a strong colour that needs white (or near-white) text for contrast." },
     { "type": "header", "content": "Intro" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Starter packs" },
     { "type": "text", "id": "heading", "label": "Heading (H1)", "default": "Stories they can hold. Everything to start, in one box." },
@@ -154,6 +171,7 @@ If a figure cannot be read (no matching product), that price is simply left out.
     { "type": "image_picker", "id": "image", "label": "Image (small crop beside the text)" },
     { "type": "text", "id": "image_alt", "label": "Image description", "default": "Voxblock player playing Charlie and the Chocolate Factory, with Matilda and George's Marvellous Medicine" },
     { "type": "header", "content": "Pack explainer" },
+    { "type": "checkbox", "id": "show_player", "label": "Show the \"Just the player\" tile and link", "default": true, "info": "Turn off on a page that should only point at the pack tile." },
     { "type": "text", "id": "intro_title", "label": "Intro pack tile: title", "default": "Intro packs" },
     { "type": "text", "id": "intro_contents", "label": "Intro pack tile: contents", "default": "Player + 1 story" },
     { "type": "text", "id": "starter_title", "label": "Starter pack tile: title", "default": "Starter packs" },
