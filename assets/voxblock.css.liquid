@@ -347,8 +347,9 @@ button.bookpreview.playing .playpause {animation: pulse-animation 2s infinite;}
 .pack-intro__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text image" "explainer explainer"; column-gap: 12px; align-items: start; padding-block: 12px 0; }
 .pack-intro__text { grid-area: text; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-bottom: 8px; }
 .pack-intro__eyebrow { margin: 0 0 2px; } /* 6px column gap + 2px = the standard 8px under an eyebrow */
-.pack-intro__title { margin: 0; }
-.pack-intro__lede { margin: 0; font-size: 13px; line-height: 19px; }
+.pack-intro__title { margin: 0; color: var(--pack-intro-text, inherit); }
+.pack-intro__lede { margin: 0; font-size: 13px; line-height: 19px; color: var(--pack-intro-text, inherit); }
+.pack-intro__tiles--single { grid-template-columns: minmax(0, 1fr); }
 .pack-intro__desktop-only { display: none; }
 .pack-intro__image { grid-area: image; }
 .pack-intro__image img { display: block; width: 96px; height: 120px; object-fit: cover; object-position: 30% 50%; border-radius: 12px; }

@@ -1,5 +1,28 @@
 # STATUS
 
+## Older listeners: choose-your-own adult pack (7 Dec 2026)
+Branch `claude/older-listeners-cyo-adult-pack`, draft theme `VBShopifyTheme/claude/older-listeners-cyo-adult-pack`
+(#203191419264), not PR'd yet. New `product.cyo-starterpack-adult.json` (Bundle Builder block scoped to the
+`audiobooks-for-older-listeners` collection, so it only offers adult classics); dropped a dead disabled section from
+`collection.audiobooks-older-listener.json` and added a "Build your own pack" grid tile linking to it. The product
+`choose-your-own-adult-pack` was created and published (£89.99), Bundle Builder app pointed at it; the duplicate
+£79.99 native-Bundle-type product the app's own setup UI created (`choose-your-own-adult-pack-1`) is unused and
+still needs deleting/archiving in Shopify admin — blocked here (classifier refuses `productDelete`/`productUpdate`
+status change on this product). `choose-your-own-adult-pack-1` is the "bottom of list" duplicate Tom flagged.
+
+Header/collection redesign (7 Dec 2026): `sections/collection-pack-intro.liquid` gained two opt-in settings
+(`text_color`, `show_player`, both default to the old behaviour so the kids starter-pack page is unchanged) and a
+fix so the starter tile's price falls back to the named product's own price when that product isn't a member of the
+collection (the adult CYO pack isn't). On `collection.audiobooks-older-listener.json`: header now uses the
+"man in a chair" lifestyle photo with white text (was the plain book-spine crop, very low contrast), shows only
+the "Build your own pack" tile with its live price, the duplicate lifestyle-photo grid tile was removed, the
+"Build your own pack" grid panel now uses the colourful pack-cards composite instead of the same muddy crop, and
+the "Screen-free audiobook player" rich-text + featured-product section was removed from the bottom of the page.
+**Still open, needs doing in Shopify admin** (GraphQL refused it — `collectionConditionsSourceUpdate` only works on
+a "shareable" source and this collection's isn't): remove the "Voxblock Audiobook Player" product from the
+`audiobooks-for-older-listeners` collection's manual product list (Tom asked for the player off this page; the
+device still shows as the first grid item/product card).
+
 ## Pricing rule (owner, 20 Oct 2026)
 The theme never calculates a price. Every price shown is the variant's real price and compare-at price from Shopify,
 so product pages, cards, cart and checkout always agree. Offers are set on the product itself (price £5.99, compare-at
