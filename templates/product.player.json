@@ -191,7 +191,7 @@
             "icon": "picto-coupon",
             "custom_icon": "shopify://shop_images/icons-features-rechargable-240x240.png",
             "icon_width": 40,
-            "title": "Rechargable",
+            "title": "Rechargeable (USB-C)",
             "content": "",
             "background": "#ffffff",
             "text_color": "#565656"
@@ -205,7 +205,7 @@
             "icon": "picto-coupon",
             "custom_icon": "shopify://shop_images/icons-feature-long-battery-240x240.png",
             "icon_width": 40,
-            "title": "Long battery life",
+            "title": "Up to 16 hours' battery",
             "content": "",
             "background": "#ffffff",
             "text_color": "#565656"
@@ -299,6 +299,12 @@
         "separator_JnqTiQ": {
           "type": "separator",
           "settings": {}
+        },
+        "text_spec": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Specifications:</strong> up to 16 hours' battery, charged by USB-C (cable in the box); arrives charged; built-in speaker and headphone socket; bedtime mode plays for 20 minutes, then standby; remembers where each story stopped. <a href=\"/pages/press-pack#facts\">All the facts</a></p>"
+          }
         }
       },
       "block_order": [
@@ -323,6 +329,7 @@
         "offer_7",
         "offer_8",
         "offer_9",
+        "text_spec",
         "separator_eAyTL4",
         "button_6pyUdt",
         "text_KV3rbn",
@@ -1017,7 +1024,7 @@
           "type": "item",
           "settings": {
             "title": "How do I set up my player?",
-            "content": "<p>There is no set up involved with our player.</p><p>All you need to do is press down the play button to switch it on, put a book on the player and start listening.</p>"
+            "content": "<p>There's nothing to set up. Press the play button for a second to switch it on, put a book on the player and press play.</p>"
           }
         },
         "item_zBxp3t": {
